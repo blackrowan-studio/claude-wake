@@ -288,9 +288,12 @@ class App:
 
         section("Sensitivity")
         v_sens = tk.IntVar(value=int(s.get("sensitivity", 6)))
-        ttk.Label(frm, text="Stricter").grid(row=row, column=0, sticky="e", padx=(12, 4))
-        tk.Scale(frm, from_=1, to=10, orient="horizontal", variable=v_sens, length=220, showvalue=True).grid(row=row, column=1, sticky="w")
-        ttk.Label(frm, text="Looser").grid(row=row, column=2, sticky="w", padx=4)
+        sens = ttk.Frame(frm)           # its own row frame, so it lines up with the other sections
+        sens.grid(row=row, column=0, columnspan=3, sticky="w", padx=(12, 0))
+        ttk.Label(sens, text="Stricter").pack(side="left", padx=(0, 6), anchor="s", pady=(0, 4))
+        tk.Scale(sens, from_=1, to=10, orient="horizontal", variable=v_sens, length=240,
+                 showvalue=True).pack(side="left")
+        ttk.Label(sens, text="Looser").pack(side="left", padx=(6, 0), anchor="s", pady=(0, 4))
         row += 1
         ttk.Label(frm, text="Starts by itself when nobody said it? Move left. Often misses you? Move right.",
                   foreground="#666", wraplength=380).grid(row=row, column=0, columnspan=3, sticky="w", **pad)

@@ -47,10 +47,12 @@ yourself.
   "Hey switch" now has to be the whole thing said - nothing before or after.
 - FIX: The switch fired on ordinary speech ("explain both of those") with no
   trigger word said.
-  FIXES: the recognizer was limited to a short list of phrases, so any speech
-  was forced onto the nearest one. It now listens with its full vocabulary
-  and only accepts a command when every word was heard clearly (the
-  Sensitivity setting). Switching needs a clearer match than waking.
+  FIXES: the recognizer's list of phrases had no "anything else" entry, so any
+  speech was forced onto the nearest phrase. The list now ends with a catch-all
+  that takes ordinary talk, a command only counts when every word was heard
+  clearly (the Sensitivity setting), and switching needs a clearer match than
+  waking. (A full-vocabulary recognizer was tried first, but the small speech
+  model can't spell "Claude" from open speech - it heard "a club".)
 - FIX: Claude's own voice could trigger a wake phrase.
   FIXES: anything heard while the Claude app is playing sound is now ignored.
 - FIX: A double "switch" could start two account switches in a row.

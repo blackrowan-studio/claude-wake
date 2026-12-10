@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import tempfile
+import urllib.error
 import urllib.request
 
 from common import REPO, VERSION, log
@@ -31,8 +32,14 @@ def check():
     """The newest release if it's newer than this version and has a setup program with a digest, else None."""
     req = urllib.request.Request(API_LATEST, headers={
         "Accept": "application/vnd.github+json", "User-Agent": f"ClaudeWake/{VERSION}"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        rel = json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            rel = json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code == 404:           # no release published yet
+            log.info("Update check: no release published yet.")
+            return None
+        raise
     tag = rel.get("tag_name", "")
     newest = parse_version(tag)
     if not newest:

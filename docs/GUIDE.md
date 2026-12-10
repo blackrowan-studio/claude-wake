@@ -17,6 +17,8 @@ If a voice call is already running, "Hey Claude" does nothing, so it can never h
 1. Download `ClaudeWake-Setup-<version>.exe` from the [Releases page](https://github.com/blackrowan-studio/claude-wake/releases/latest). If Edge says it **"isn't commonly downloaded"**, point at the file in the Downloads panel and click **… → Keep → Show more → Keep anyway**.
 2. Run it. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**.
 
+   <img src="images/smartscreen-steps.png" alt="Windows protected your PC: More info, then Run anyway" width="640">
+
    Both warnings are normal for a new, free app. Microsoft Defender SmartScreen warns about programs that aren't code-signed (certificates cost hundreds of dollars a year) and that it hasn't seen downloaded often. They don't mean anything was found wrong with the file, and they fade as more people download each release; each new version is a new file, so they can come back for a while after a release. Updates installed from inside Claude Wake usually don't show them. All the source is in the repository; give it to any AI assistant or a person you trust and ask what it does. Every installer is built from that source by GitHub's own build machines.
 3. Setup downloads the speech model (about 40 MB) from the official Vosk site, checks its SHA-256, and unpacks it. If that download fails, setup continues and Claude Wake downloads the model the first time it starts.
 4. Claude Wake starts right away, and at every Windows sign-in.
@@ -25,11 +27,13 @@ It installs for your Windows user only (in `%LOCALAPPDATA%\Programs\Claude Wake`
 
 ## The tray menu
 
+<img src="images/tray-menu.png" alt="Claude Wake's tray menu" height="260">
+
 | Menu item | What it does |
 |---|---|
 | Claude Wake 1.0.0 - listening | Header: version and status (listening, paused, downloading speech model, or not listening) |
 | Update to x.y.z... | Only shown when a newer release is on GitHub. Opens the update window |
-| Pause listening | Closes the microphone until you untick it. Remembered across restarts. The icon turns grey with a slash |
+| Pause listening | Closes the microphone until you untick it. Remembered across restarts. The icon turns grey |
 | "Hey switch" voice command | Turns voice switching on or off. Only shown when Claude Account Switcher is installed |
 | Settings... | The settings window (below). Clicking the tray icon opens it too |
 | Test: press Claude's voice button now | Does what "Hey Claude" does, without listening. Use it to check Claude Wake can find the button |
@@ -40,6 +44,8 @@ It installs for your Windows user only (in `%LOCALAPPDATA%\Programs\Claude Wake`
 | Exit | Stops Claude Wake until you start it from the Start menu or sign in again |
 
 ## Settings
+
+<img src="images/settings.png" alt="Claude Wake settings window" width="420">
 
 | Setting | What it does |
 |---|---|
@@ -56,7 +62,7 @@ It installs for your Windows user only (in `%LOCALAPPDATA%\Programs\Claude Wake`
 ## How recognition works
 
 - **On your PC.** Claude Wake uses [Vosk](https://alphacephei.com/vosk/) with its small US English model. Your voice never leaves the PC because of Claude Wake.
-- **Full vocabulary.** Earlier versions limited the recognizer to a short list of phrases. That made it fast, but any speech was forced onto the nearest phrase, so ordinary talk ("explain both of those") once triggered an account switch. Now it hears normal English and only acts on the actual phrases.
+- **Phrase list with a catch-all.** The recognizer listens for the command phrases plus "anything else". Without the catch-all, ordinary talk ("explain both of those") was forced onto the nearest phrase and once triggered an account switch. Now everyday speech lands in "anything else" and is ignored. (The small offline speech model can't spell "Claude" from open speech, so the phrases have to be listed.)
 - **Confidence.** For every word, the recognizer says how sure it is. A command only counts when every word of it is at least as sure as the Sensitivity setting requires (setting 1 needs 95%, setting 10 needs 50%; the default 6 needs 70%).
 - **Switching is stricter.** "Hey switch" closes and reopens Claude, so it needs to be clearer than a wake phrase, and it has to be the *whole* thing you said. "Switch" inside a longer word ("switcher") or a sentence never triggers it.
 - **Claude's own voice is ignored.** While the Claude app is playing sound, and for a second afterwards, anything heard is ignored, so Claude can't wake itself from your speakers.

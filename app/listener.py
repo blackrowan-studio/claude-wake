@@ -1,9 +1,9 @@
 """Listening: microphone -> Vosk (offline speech recognition) -> wake commands.
 
 How a command is recognized (1.0):
-  * Vosk listens with its full English vocabulary, not a short list of phrases. With a short list, any
-    speech gets forced onto the nearest phrase, which is how ordinary talk ("explain both of those") once
-    fired the switch command.
+  * Vosk listens for the command phrases plus "[unk]" (anything else). Its small English model can't
+    spell "Claude" from open speech (it hears "a club", "hello plot"), so the phrases are listed; the
+    "[unk]" entry soaks up ordinary talk instead of forcing it onto the nearest phrase.
   * A command only counts when every word of it was heard with at least the confidence set by the
     Sensitivity slider.
   * "Hey switch" must be the WHOLE thing said, so "switch" inside other speech or a longer word
@@ -31,6 +31,7 @@ CLAUDE = r"(?:claude|claud|clod|cloud|clawed|clyde|claw|clause)"
 ALL_GREETINGS = ("hey", "hello", "hi")
 NEW_CHAT_RE = re.compile(rf"\b{CLAUDE}\s+(?:new|knew|nu)\s+(?:chat|chats|chap|that)\b")
 SWITCH_RE = re.compile(rf"^(?:hey|hello|hi|{CLAUDE})\s+switch$")   # the whole utterance, nothing else
+UNK = "[unk]"
 SWITCH_EXTRA_CONFIDENCE = 0.10      # switching closes Claude, so it needs a clearer match than waking
 
 COOLDOWN_SECONDS = 3                # ignore commands this long after one fired
@@ -46,6 +47,17 @@ def _span_confidence(text, confs, m):
     return min(span) if span else 0.0
 
 
+def grammar_for(options):
+    """The phrases Vosk listens for, as the JSON list KaldiRecognizer takes."""
+    names = ("claude",)
+    phrases = [f"{g} {n}" for g in options.get("greetings", ALL_GREETINGS) for n in names]
+    if options.get("new_chat"):
+        phrases += ["claude new chat", "hey claude new chat"]
+    if options.get("switch"):
+        phrases += ["hey switch"]
+    return json.dumps(phrases + [UNK])
+
+
 def find_command(text, confs, options):
     """Decide which command (if any) a final Vosk result is.
 
@@ -54,14 +66,18 @@ def find_command(text, confs, options):
     options: dict with greetings (list), new_chat (bool), switch (bool), sensitivity (1-10)
     Returns (command, matched_words, confidence) or (None, reason, confidence).
     """
-    text = " ".join(text.lower().split())
+    words = text.lower().split()
+    if len(confs) != len(words):
+        confs = [0.0] * len(words)            # can't line them up: don't trust it
+    whole = " ".join(words)                   # with any [unk]: "hey switch" must be ALL that was said
+    pairs = [(w, c) for w, c in zip(words, confs) if w != UNK]
+    text = " ".join(w for w, _ in pairs)
+    confs = [c for _, c in pairs]
     if not text:
         return None, "nothing heard", 0.0
-    if len(confs) != len(text.split()):
-        confs = [0.0] * len(text.split())     # can't line them up: don't trust it
     threshold = threshold_for(options.get("sensitivity", 6))
 
-    if options.get("switch"):
+    if options.get("switch") and whole == text:
         m = SWITCH_RE.match(text)
         if m:
             c = _span_confidence(text, confs, m)
@@ -236,7 +252,7 @@ class Listener(threading.Thread):
             shutil.rmtree(MODEL_DIR, ignore_errors=True)
             download_model()
             model = Model(MODEL_DIR)
-        rec = KaldiRecognizer(model, SAMPLE_RATE)
+        rec = KaldiRecognizer(model, SAMPLE_RATE, grammar_for(self._options()))
         rec.SetWords(True)              # gives a confidence for every word
         log.info(f"Speech model loaded in {time.time() - t0:.1f}s.")
 

@@ -42,6 +42,8 @@ Claude Wake sits by the clock and listens for a few short phrases. Speech is rec
 2. Run it and click through (Windows will show two safety prompts — [see below](#windows-will-warn-you-twice--thats-normal)). Setup downloads the speech model (about 40 MB) from the official Vosk site and checks it.
 3. Done. Claude Wake starts right away and every time you sign in to Windows. Say **"Hey Claude"**.
 
+<img src="docs/images/setup-finish.png" alt="The last page of Claude Wake setup, with Start Claude Wake now ticked" width="480">
+
 No Python, no scripts, no command prompt, no admin rights.
 
 ### Windows will warn you twice — that's normal
@@ -54,6 +56,8 @@ In Edge's Downloads panel, point at the file, click **…** (More actions) → *
 **2. When you run it:** *"Windows protected your PC."*
 Click **More info** → **Run anyway**.
 
+<img src="docs/images/smartscreen-steps.png" alt="Windows protected your PC: click More info, then Run anyway" width="720">
+
 These warnings fade as more people download each release. Each new version is a new file, so they can come back for a while after a release. Updates installed from inside the app usually don't show them, because the app downloads and checks the file itself.
 
 **Want to check it's safe yourself?** All the source is in this repository. Paste it into any AI assistant (or have someone you trust read it) and ask what it does. Every installer on the Releases page is built from this source by GitHub itself — see [the build workflow](.github/workflows/build.yml) and each release's build log.
@@ -62,12 +66,22 @@ These warnings fade as more people download each release. Each new version is a 
 
 Right-click the microphone icon by the clock (look under the **^** arrow):
 
+<p>
+  <img src="docs/images/tray-menu.png" alt="Claude Wake's tray menu while listening" height="260">
+  &nbsp;&nbsp;
+  <img src="docs/images/tray-menu-paused.png" alt="Claude Wake's tray menu while paused; the tray icon is grey" height="260">
+</p>
+
+*Left: listening. Right: paused — the icon by the clock turns grey.*
+
 - **Pause listening** — the microphone is closed until you turn it back on (remembered across restarts).
 - **"Hey switch" voice command** — on/off; only shown when Claude Account Switcher is installed.
 - **Settings…** — wake phrases, voice mode or dictation, microphone, **sensitivity**, wake sound, update checks.
 - **Test: press Claude's voice button now** — checks it can find the button, without saying anything.
 - **Calibrate voice button…** — only if "Hey Claude" opens Claude but doesn't start voice mode.
 - **Check for updates**, **What's new**, **View log**, **Exit**.
+
+<img src="docs/images/settings.png" alt="Claude Wake settings: wake phrases, voice mode or dictation, microphone, sensitivity, wake sound, updates" width="420">
 
 **Sensitivity:** if it starts by itself when nobody said the phrase, move the slider toward *Stricter*. If you often have to repeat yourself, move it toward *Looser*.
 
