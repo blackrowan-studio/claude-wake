@@ -33,21 +33,30 @@ DAY = 24 * 3600
 
 
 def make_icon_image(paused=False):
-    """The tray icon: a microphone on a colored disc (grey with a slash when paused). Drawn, not shipped."""
-    from PIL import Image, ImageDraw
-    size = 64
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.ellipse((2, 2, 62, 62), fill=(110, 110, 110, 255) if paused else (15, 118, 110, 255))
-    white = (255, 255, 255, 255)
-    d.rounded_rectangle((24, 12, 40, 38), radius=8, fill=white)          # mic head
-    d.arc((17, 20, 47, 46), start=0, end=180, fill=white, width=4)      # holder
-    d.line((32, 46, 32, 52), fill=white, width=4)                       # stem
-    d.line((24, 53, 40, 53), fill=white, width=4)                       # base
+    """The tray icon: the Blackrowan-style microphone (assets/claude-wake.png), greyed out when paused."""
+    import base64
+    import io
+    from PIL import Image, ImageEnhance
+    from icon_data import ICON_64
+    img = Image.open(io.BytesIO(base64.b64decode(ICON_64))).convert("RGBA")
     if paused:
-        d.line((14, 50, 50, 14), fill=(255, 255, 255, 255), width=6)
-        d.line((14, 50, 50, 14), fill=(200, 40, 40, 255), width=3)
+        alpha = img.getchannel("A")
+        grey = ImageEnhance.Color(img).enhance(0).convert("RGBA")
+        grey = Image.blend(grey, Image.new("RGBA", grey.size, (150, 150, 150, 255)), 0.45)
+        grey.putalpha(alpha)
+        img = grey
     return img
+
+
+def set_window_icon(root):
+    """Give every Tk window the app icon instead of the default feather."""
+    try:
+        import tkinter as tk
+        from icon_data import ICON_256
+        root._app_icon = tk.PhotoImage(data=ICON_256)   # keep a reference or Tk drops it
+        root.iconphoto(True, root._app_icon)
+    except Exception:
+        pass
 
 
 class App:
@@ -498,6 +507,7 @@ class App:
         import tkinter as tk
         import pystray
         self.root = tk.Tk()
+        set_window_icon(self.root)
         self.root.withdraw()
         ready = threading.Event()
         threading.Thread(target=self._action_thread, args=(ready,), name="actions", daemon=True).start()
@@ -519,7 +529,7 @@ def self_test():
     report = os.path.join(os.environ.get("TEMP", "."), "claude-wake-selftest.txt")
     lines, ok = [], True
     for mod in ("vosk", "sounddevice", "pywinauto", "pystray", "PIL", "pycaw.pycaw", "comtypes",
-                "tkinter", "winsound", "claude_control", "listener", "updater"):
+                "tkinter", "winsound", "claude_control", "listener", "updater", "icon_data"):
         try:
             __import__(mod)
             lines.append(f"ok    {mod}")
@@ -528,6 +538,7 @@ def self_test():
             lines.append(f"FAIL  {mod}: {e!r}")
     try:
         make_icon_image()
+        make_icon_image(paused=True)
         lines.append("ok    tray icon")
     except Exception as e:
         ok = False
