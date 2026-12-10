@@ -38,6 +38,8 @@ Claude Wake sits by the clock and listens for a few short phrases. Speech is rec
 
 **Needs:** Windows 10 or 11, a microphone, the Claude desktop app from [claude.ai/download](https://claude.ai/download), and an internet connection during setup.
 
+> **Use a headset with a microphone.** A headset (headphones and mic together) is the recommended and supported way to use Claude Wake, and it's how it has been tested. With a laptop's built-in microphone and speakers it may work, but it hasn't been tested: Claude's spoken replies come out of the speakers and can be picked up by the microphone.
+
 1. **[Download the latest release](https://github.com/blackrowan-studio/claude-wake/releases/latest)** — the file is called ``ClaudeWake-Setup-<version>.exe``.
 2. Run it and click through (Windows will show two safety prompts — [see below](#windows-will-warn-you-twice--thats-normal)). Setup downloads the speech model (about 40 MB) from the official Vosk site and checks it.
 3. Done. Claude Wake starts right away and every time you sign in to Windows. Say **"Hey Claude"**.
@@ -125,6 +127,8 @@ Start menu → **Claude Wake** → **Uninstall Claude Wake** (or Windows Setting
 
 **What if a Claude update moves the voice button?** Use **Calibrate voice button…** in the tray menu to show Claude Wake where it is, and [report it](https://github.com/blackrowan-studio/claude-wake/issues/new/choose) so the next version handles it.
 
+**Can I use my laptop's built-in microphone and speakers?** It may work, but it hasn't been tested. A headset with a microphone is the recommended and supported setup, because it keeps Claude's spoken replies out of the microphone.
+
 **Is it made by Anthropic?** No. It's a free community tool by Blackrowan Studio.
 
 ## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Tested with
@@ -133,6 +137,8 @@ Start menu → **Claude Wake** → **Uninstall Claude Wake** (or Windows Setting
 |---|---|
 | Windows 11 | Tested, December 2026 |
 | Windows 10 | Should work; not tested yet |
+| Headset with microphone | Tested and recommended (HyperX Cloud Alpha) |
+| Built-in microphone and speakers | Not tested; may work |
 | Claude desktop app | Claude for Windows 18.57950.2, December 2026 |
 
 If you run it somewhere else, [tell us how it went](CONTRIBUTING.md).

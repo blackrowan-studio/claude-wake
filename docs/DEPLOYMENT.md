@@ -8,7 +8,7 @@ Claude Wake installs per user, with no admin rights, using a standard [Inno Setu
 
 - Windows 10 or 11, 64-bit
 - The [Claude desktop app](https://claude.ai/download), installed for the same user
-- A microphone, with **Settings > Privacy & security > Microphone > Let desktop apps access your microphone** turned on
+- A headset with a microphone (the recommended and supported setup; built-in microphones and speakers haven't been tested), with **Settings > Privacy & security > Microphone > Let desktop apps access your microphone** turned on
 - Internet access to `alphacephei.com` during setup (for the speech model) and to `github.com` / `api.github.com` (for update checks, optional)
 
 ## Silent install

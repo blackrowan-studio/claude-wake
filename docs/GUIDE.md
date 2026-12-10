@@ -14,6 +14,8 @@ If a voice call is already running, "Hey Claude" does nothing, so it can never h
 
 ## Install
 
+> **Use a headset with a microphone.** A headset (headphones and mic together) is the recommended and supported way to use Claude Wake, and it's how it has been tested. With built-in microphones and speakers it may work, but it hasn't been tested: Claude's spoken replies come out of the speakers and can be picked up by the microphone.
+
 1. Download `ClaudeWake-Setup-<version>.exe` from the [Releases page](https://github.com/blackrowan-studio/claude-wake/releases/latest). If Edge says it **"isn't commonly downloaded"**, point at the file in the Downloads panel and click **… → Keep → Show more → Keep anyway**.
 2. Run it. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**.
 
