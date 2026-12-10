@@ -27,7 +27,7 @@ import webbrowser
 from common import (DATA_DIR, LOG_FILE, RELEASES_PAGE, VERSION, app_dir, load_settings, log,
                     save_settings, setup_logging, switcher_hotkey, switcher_installed)
 
-MUTEX_NAME = "ClaudeWake"           # setup checks for it (AppMutex) so it can't overwrite a running copy
+MUTEX_NAME = "ClaudeWake"           # stops a second copy from starting
 ERROR_ALREADY_EXISTS = 183
 DAY = 24 * 3600
 

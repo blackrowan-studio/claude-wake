@@ -36,8 +36,11 @@ WizardSmallImageFile=images\wizard-small-100.bmp,images\wizard-small-150.bmp,ima
 SetupIconFile=..\assets\claude-wake.ico
 UninstallDisplayIcon={app}\ClaudeWake.exe
 UninstallDisplayName=Claude Wake
-; Setup won't overwrite a running copy; it asks to close it first (the app holds this mutex).
-AppMutex=ClaudeWake
+; If Claude Wake is running, setup closes it for you (Windows Restart Manager).
+CloseApplications=force
+CloseApplicationsFilter=*.exe,*.dll,*.pyd
+; The [Run] entry below starts it again, so Restart Manager doesn't have to.
+RestartApplications=no
 SetupLogging=yes
 
 [Files]
@@ -54,6 +57,10 @@ Name: "{userstartup}\Claude Wake"; Filename: "{app}\ClaudeWake.exe"
 [Run]
 ; Also runs after a silent update, so Claude Wake comes back by itself.
 Filename: "{app}\ClaudeWake.exe"; Description: "Start Claude Wake now"; Flags: nowait postinstall
+
+[UninstallRun]
+; Stop Claude Wake first so its files can be removed.
+Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM ClaudeWake.exe"; Flags: runhidden; RunOnceId: "StopClaudeWake"
 
 [UninstallDelete]
 ; Settings, log and the downloaded speech model.

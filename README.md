@@ -24,6 +24,8 @@
 
 > This is a free community tool. It is NOT made or supported by Anthropic.
 
+**Who it's for:** anyone who uses the Claude desktop app on Windows and wants it hands-free. At an architecture or engineering firm, that means asking Claude a question without leaving Revit, Bluebeam or a markup. It runs entirely on the PC, needs no admin rights, and IT can deploy it like any other per-user app.
+
 ---
 
 Claude Wake sits by the clock and listens for a few short phrases. Speech is recognized **on your PC** with the open-source [Vosk](https://alphacephei.com/vosk/) engine, so nothing you say is sent anywhere by Claude Wake. Only when it starts Claude's own voice mode does Claude take over.
