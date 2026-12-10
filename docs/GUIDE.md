@@ -8,7 +8,7 @@ Claude Wake is a wake word for the Claude desktop app on Windows. Say **"Hey Cla
 |---|---|---|
 | "Hey Claude" / "Hello Claude" / "Hi Claude" | Brings Claude to the front (starting it if needed), switches to the Chat tab if Claude is on another tab, and presses voice mode | Starting a voice conversation without touching the keyboard or mouse |
 | "Claude, new chat" (during a voice call) | Ends the call, opens a new chat, starts voice mode again | Moving to a new topic without the conversation history of the old one |
-| "Hey switch" | Presses Claude Account Switcher's shortcut (Ctrl+Alt+F8 unless you changed it) | Switching Claude accounts hands-free. Only available when [Claude Account Switcher](https://github.com/TheRealBlackrowan/claude-account-switcher) is installed, and you can turn it off |
+| "Hey switch" | Presses Claude Account Switcher's shortcut (Ctrl+Alt+F8 unless you changed it) | Switching Claude accounts hands-free. Only available when [Claude Account Switcher](https://github.com/blackrowan-studio/claude-account-switcher) is installed, and you can turn it off |
 
 If a voice call is already running, "Hey Claude" does nothing, so it can never hang up a call by accident.
 

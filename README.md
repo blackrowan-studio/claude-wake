@@ -7,12 +7,10 @@
 <p align="center"><b>A free wake word for the Claude desktop app on Windows: it opens Claude and starts voice mode, hands-free.</b></p>
 
 <p align="center">
-  <a href="https://github.com/blackrowan-studio/claude-wake/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/blackrowan-studio/claude-wake?style=for-the-badge&label=release&color=c42824"></a>
-  <a href="https://github.com/blackrowan-studio/claude-wake/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/blackrowan-studio/claude-wake/total?style=for-the-badge&color=3a3b42"></a>
-  <a href="https://github.com/blackrowan-studio/claude-wake/actions"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/blackrowan-studio/claude-wake/build.yml?branch=main&style=for-the-badge&label=build"></a>
-  <a href="#-download-and-install"><img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-c9a249?style=for-the-badge"></a>
-  <a href="https://github.com/sponsors/TheRealBlackrowan"><img alt="Sponsor" src="https://img.shields.io/badge/%E2%99%A5%20Sponsor-TheRealBlackrowan-ec6cb9?logo=githubsponsors&logoColor=white&style=for-the-badge"></a>
+  <a href="https://github.com/blackrowan-studio/claude-wake/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/blackrowan-studio/claude-wake?label=release&style=flat-square&labelColor=16171b&color=3a3b42"></a>
+  <a href="https://github.com/blackrowan-studio/claude-wake/actions"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/blackrowan-studio/claude-wake/build.yml?branch=main&label=build&style=flat-square&labelColor=16171b&color=3a3b42"></a>
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-3a3b42?style=flat-square&labelColor=16171b&color=3a3b42">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a3b42?style=flat-square&labelColor=16171b&color=3a3b42"></a>
 </p>
 
 <p align="center">
@@ -34,7 +32,7 @@ Claude Wake sits by the clock and listens for a few short phrases. Speech is rec
 |---|---|
 | **"Hey Claude"** (or "Hello Claude", "Hi Claude") | Brings Claude to the front — starting it if needed — and presses its voice mode button |
 | **"Claude, new chat"** (during a voice call) | Ends the call, opens a new chat and starts voice mode again |
-| **"Hey switch"** | Switches Claude accounts — only if [Claude Account Switcher](https://github.com/TheRealBlackrowan/claude-account-switcher) is installed, and you can turn it off |
+| **"Hey switch"** | Switches Claude accounts — only if [Claude Account Switcher](https://github.com/blackrowan-studio/claude-account-switcher) is installed, and you can turn it off |
 
 ## ⬇ Download and install
 
