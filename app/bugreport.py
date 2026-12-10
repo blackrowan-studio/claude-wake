@@ -17,12 +17,15 @@ import webbrowser
 from common import (DATA_DIR, LOG_FILE, MODEL_DIR, REPO, SETTINGS_FILE, SUPPORT_EMAIL, VERSION, log,
                     switcher_installed)
 
+URL_RE = re.compile(r"(?i)\b((?:https?|ftp)://[^/\s?#<>\"']+)[^\s\"']*")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 NEW_ISSUE = f"https://github.com/{REPO}/issues/new/choose"
 
 
 def redact(text):
     """Blank out what could identify the person before a report leaves the PC."""
+    # Web addresses keep only the site: a link's path or query can hold sign-in codes or private pages.
+    text = URL_RE.sub(r"\1/...", text)
     text = EMAIL_RE.sub("<email>", text)
     for value, mask in ((os.environ.get("USERPROFILE"), "%USERPROFILE%"),
                         (os.environ.get("USERNAME"), "<user>"),
@@ -87,7 +90,8 @@ def make_report(settings, extra_status=""):
         f"Speech model:      {'present' if os.path.isfile(os.path.join(MODEL_DIR, 'am', 'final.mdl')) else 'MISSING'}",
         f"Claude found at:   {', '.join(claude_paths) or '(classic install not found; may be the Store app)'}",
         f"Account Switcher:  {'installed' if switcher_installed() else 'not installed'}",
-        "Your Windows user name, PC name and email addresses have been replaced with <user>, <pc> and <email>.",
+        "Your Windows user name, PC name and email addresses have been replaced with <user>, <pc> and <email>, "
+        "and web addresses cut to the site name.",
         "",
     ]
     if extra_status:

@@ -99,7 +99,7 @@ Uninstalling (Start menu → Claude Wake → Uninstall Claude Wake, or Windows S
 
 ## Reporting a problem
 
-Right-click the tray icon → **Report a problem…**. It makes one text file on your Desktop with Claude Wake's version, your Windows version, its settings, your microphones and its recent log. It never includes recordings of your voice, and your Windows user name, PC name and email addresses are blanked out.
+Right-click the tray icon → **Report a problem…**. It makes one text file on your Desktop with Claude Wake's version, your Windows version, its settings, your microphones and its recent log. It never includes recordings of your voice, and your Windows user name, PC name and email addresses are blanked out. Web addresses are cut to just the site name.
 
 - **Email it** opens an email to blackrowan.studio@gmail.com with the subject and a short form filled in. With classic Outlook the report is already attached. With anything else (new Outlook, Gmail in a browser) a folder window opens with the report selected, so you drag it into the email.
 - **Open on GitHub** opens the issue form, with the report ready to drag in.

@@ -388,7 +388,7 @@ class App:
             "This makes one text file on your Desktop with Claude Wake's version, settings, microphones and "
             "recent log, so the problem can be found and fixed.\n\n"
             "It never includes recordings of your voice. Your Windows user name, PC name and email addresses are "
-            "blanked out. You can open the file and read it before sending.\n\n"
+            "blanked out, and web addresses are cut to the site name. You can open the file and read it before sending.\n\n"
             f"Email it: opens a new email to {SUPPORT_EMAIL} with the report ready to attach.\n"
             "Open on GitHub: report it publicly so others can see the fix.\n\n" + tip)).pack(anchor="w")
 
