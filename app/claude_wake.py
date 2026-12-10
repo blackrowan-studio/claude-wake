@@ -24,8 +24,8 @@ import threading
 import time
 import webbrowser
 
-from common import (DATA_DIR, LOG_FILE, RELEASES_PAGE, VERSION, app_dir, load_settings, log,
-                    save_settings, setup_logging, switcher_hotkey, switcher_installed)
+from common import (DATA_DIR, LOG_FILE, RELEASES_PAGE, SUPPORT_EMAIL, VERSION, app_dir, load_settings, log,
+                    save_settings, set_detailed_logging, setup_logging, switcher_hotkey, switcher_installed)
 
 MUTEX_NAME = "ClaudeWake"           # stops a second copy from starting
 ERROR_ALREADY_EXISTS = 183
@@ -206,6 +206,7 @@ class App:
             item("Check for updates", lambda: self.check_updates(manual=True)),
             item("What's new", self.open_whats_new),
             item("View log", lambda: os.startfile(LOG_FILE) if os.path.exists(LOG_FILE) else None),
+            item("Report a problem...", lambda: self.ui(self.open_report)),
             item("Exit", self.exit),
         )
 
@@ -334,8 +335,13 @@ class App:
         v_upd = tk.BooleanVar(value=bool(s.get("update_checks", True)))
         ttk.Checkbutton(frm, text="Check for updates automatically (once a day)", variable=v_upd).grid(row=row, column=0, columnspan=3, sticky="w", **pad)
         row += 1
-        v_logh = tk.BooleanVar(value=bool(s.get("log_heard")))
-        ttk.Checkbutton(frm, text="Log everything heard (for troubleshooting; turn off afterwards)", variable=v_logh).grid(row=row, column=0, columnspan=3, sticky="w", **pad)
+        v_detail = tk.BooleanVar(value=bool(s.get("detailed_logging") or s.get("log_heard")))
+        ttk.Checkbutton(frm, text="Detailed logging (for bug reports)", variable=v_detail).grid(row=row, column=0, columnspan=3, sticky="w", **pad)
+        row += 1
+        ttk.Label(frm, text=("Writes extra detail to the log, including everything Claude Wake hears, so a problem "
+                             "can be tracked down. Turn it on, make the problem happen again, then use Report a "
+                             "problem in the tray menu. Turn it off afterwards."),
+                  foreground="#666", wraplength=380).grid(row=row, column=0, columnspan=3, sticky="w", **pad)
         row += 1
 
         def save_and_close():
@@ -344,8 +350,9 @@ class App:
                 "new_chat": v_new.get(), "switch_enabled": v_switch.get(), "mode": v_mode.get(),
                 "microphone": "" if v_mic.get() == "Windows default" else v_mic.get(),
                 "sensitivity": int(v_sens.get()), "sound": sounds.get(v_sound.get(), "beep"),
-                "update_checks": v_upd.get(), "log_heard": v_logh.get(),
+                "update_checks": v_upd.get(), "detailed_logging": v_detail.get(), "log_heard": False,
             })
+            set_detailed_logging(s["detailed_logging"])
             self.save()
             log.info("Settings saved.")
             self.listener.restart.set()     # reopen the microphone with the new settings
@@ -356,6 +363,71 @@ class App:
         btns.grid(row=row, column=0, columnspan=3, sticky="e", pady=(14, 0))
         ttk.Button(btns, text="Save", command=save_and_close).pack(side="left", padx=4)
         ttk.Button(btns, text="Cancel", command=w.destroy).pack(side="left", padx=4)
+        w.focus_force()
+
+    # ---------------------------------------------------------- report a problem ---
+    def open_report(self):
+        import tkinter as tk
+        from tkinter import messagebox, ttk
+        import bugreport
+        if getattr(self, "report_win", None) is not None and self.report_win.winfo_exists():
+            self.report_win.lift()
+            return
+        detailed = bool(self.settings.get("detailed_logging"))
+        w = tk.Toplevel(self.root)
+        self.report_win = w
+        w.title("Claude Wake - Report a problem")
+        w.resizable(False, False)
+        w.attributes("-topmost", True)
+        frm = ttk.Frame(w, padding=14)
+        frm.pack()
+        tip = ("Detailed logging is on, so the report has the most information." if detailed else
+               "Tip: for the most useful report, click \"Turn on detailed logging\", make the problem happen "
+               "again, then come back here.")
+        ttk.Label(frm, wraplength=440, justify="left", text=(
+            "This makes one text file on your Desktop with Claude Wake's version, settings, microphones and "
+            "recent log, so the problem can be found and fixed.\n\n"
+            "It never includes recordings of your voice. Your Windows user name, PC name and email addresses are "
+            "blanked out. You can open the file and read it before sending.\n\n"
+            f"Email it: opens a new email to {SUPPORT_EMAIL} with the report ready to attach.\n"
+            "Open on GitHub: report it publicly so others can see the fix.\n\n" + tip)).pack(anchor="w")
+
+        def run(how):
+            try:
+                path = bugreport.make_report(self.settings, f"{self.status_text()}")
+                if how == "email":
+                    if bugreport.email_report(path):
+                        self.notify("Your email is ready with the report attached. Add what happened, then send it.")
+                    else:
+                        self.notify("Your email is ready. Drag the selected report file into it, add what happened, "
+                                    "then send it.")
+                elif how == "github":
+                    bugreport.github_report(path)
+                    self.notify("Drag the selected report file into the GitHub issue form.")
+                else:
+                    bugreport.show_in_folder(path)
+                    self.notify(f"Saved on your Desktop: {os.path.basename(path)}")
+            except Exception as e:
+                log.info(f"Bug report failed: {e}")
+                messagebox.showerror("Claude Wake", f"Couldn't create the bug report: {e}", parent=w)
+            w.destroy()
+
+        def turn_on():
+            self.settings["detailed_logging"] = True
+            self.save()
+            set_detailed_logging(True)
+            log.info("Detailed logging turned on (from Report a problem).")
+            w.destroy()
+            self.notify("Detailed logging is on. Make the problem happen again, then choose Report a problem.")
+
+        if not detailed:
+            ttk.Button(frm, text="Turn on detailed logging", command=turn_on).pack(anchor="w", pady=(10, 0))
+        btns = ttk.Frame(frm)
+        btns.pack(fill="x", pady=(14, 0))
+        ttk.Button(btns, text="Email it", command=lambda: run("email")).pack(side="left", padx=(0, 6))
+        ttk.Button(btns, text="Open on GitHub", command=lambda: run("github")).pack(side="left", padx=6)
+        ttk.Button(btns, text="Just save the file", command=lambda: run("save")).pack(side="left", padx=6)
+        ttk.Button(btns, text="Cancel", command=w.destroy).pack(side="right")
         w.focus_force()
 
     # --------------------------------------------------------------- calibrate ---
@@ -522,6 +594,10 @@ class App:
         self.icon.run_detached()
         threading.Thread(target=self._update_scheduler, name="update-scheduler", daemon=True).start()
         log.info(f"Claude Wake {VERSION} started.")
+        if self.settings.get("detailed_logging"):
+            import platform
+            log.info(f"  [detail] Windows {platform.platform()}; settings: "
+                     f"{ {k: v for k, v in self.settings.items() if k not in ('last_update_check',)} }")
         self.root.after(100, self._pump)
         self.root.mainloop()
         self.stopping.set()
@@ -532,7 +608,7 @@ def self_test():
     report = os.path.join(os.environ.get("TEMP", "."), "claude-wake-selftest.txt")
     lines, ok = [], True
     for mod in ("vosk", "sounddevice", "pywinauto", "pystray", "PIL", "pycaw.pycaw", "comtypes",
-                "tkinter", "winsound", "claude_control", "listener", "updater", "icon_data"):
+                "tkinter", "winsound", "claude_control", "listener", "updater", "icon_data", "bugreport"):
         try:
             __import__(mod)
             lines.append(f"ok    {mod}")

@@ -1,6 +1,6 @@
 ; Claude Wake - setup program
 ; Built by .github/workflows/build.yml with Inno Setup 6, after PyInstaller has made dist\ClaudeWake:
-;   ISCC.exe /DAppVersion=1.0.0 installer\ClaudeWake.iss
+;   ISCC.exe /DAppVersion=1.0.1 installer\ClaudeWake.iss
 ; Installs for the current Windows user only (no admin rights). The speech model is downloaded during
 ; setup from the official Vosk site and checked against its SHA-256, so the setup file itself stays small.
 

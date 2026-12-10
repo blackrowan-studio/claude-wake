@@ -286,10 +286,10 @@ class Listener(threading.Thread):
         if not text:
             return
         confs = [float(w.get("conf", 0.0)) for w in result.get("result", [])]
-        if self.app.settings.get("log_heard"):
+        if self.app.settings.get("detailed_logging") or self.app.settings.get("log_heard"):
             log.info(f"  heard: {text!r}  confidence: {[round(c, 2) for c in confs]}")
         if self.app.voice_monitor.speaking_recently():
-            if self.app.settings.get("log_heard"):
+            if self.app.settings.get("detailed_logging") or self.app.settings.get("log_heard"):
                 log.info("  (ignored - Claude was speaking)")
             return
         cmd, what, conf = find_command(text, confs, self._options())

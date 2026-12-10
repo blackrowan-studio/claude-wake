@@ -6,10 +6,11 @@ import logging.handlers
 import os
 import sys
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 REPO = "blackrowan-studio/claude-wake"
 RELEASES_PAGE = f"https://github.com/{REPO}/releases"
 ISSUES_PAGE = f"https://github.com/{REPO}/issues"
+SUPPORT_EMAIL = "blackrowan.studio@gmail.com"   # Report a problem > Email it
 
 LOCALAPPDATA = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~")
 DATA_DIR = os.path.join(LOCALAPPDATA, "ClaudeWake")
@@ -40,7 +41,8 @@ DEFAULTS = {
     "sensitivity": 6,           # 1 = strictest ... 10 = loosest
     "sound": "beep",            # "beep", "off", or a path to a .wav file
     "paused": False,
-    "log_heard": False,         # write everything heard to the log (for troubleshooting only)
+    "log_heard": False,         # (1.0.0) replaced by detailed_logging; kept so old settings files load
+    "detailed_logging": False,  # extra detail in the log for bug reports, including everything heard
     "update_checks": True,
     "last_update_check": 0,
     "postponed_until": 0,
@@ -63,6 +65,12 @@ def setup_logging():
     handler.setFormatter(logging.Formatter("%(asctime)s  %(message)s", "%Y-%m-%d %H:%M:%S"))
     log.addHandler(handler)
     log.setLevel(logging.INFO)
+    try:   # detailed logging (Settings) turns on debug lines from the start
+        with open(SETTINGS_FILE, encoding="utf-8") as f:
+            if json.load(f).get("detailed_logging"):
+                log.setLevel(logging.DEBUG)
+    except Exception:
+        pass
     if sys.stdout is not None:  # running from a console (development)
         log.addHandler(logging.StreamHandler(sys.stdout))
 
@@ -83,6 +91,10 @@ def load_settings():
     except (TypeError, ValueError):
         s["sensitivity"] = DEFAULTS["sensitivity"]
     return s
+
+
+def set_detailed_logging(on):
+    log.setLevel(logging.DEBUG if on else logging.INFO)
 
 
 def save_settings(s):

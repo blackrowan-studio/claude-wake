@@ -7,6 +7,24 @@ menu > "What's new". A release can't be built unless its version has a
 dated entry here.
 
 
+## v1.0.1  (2026-12-10)
+
+- NEW: Report a problem... in the tray menu. It makes one text file on your
+  Desktop with Claude Wake's version, settings, microphones and recent log,
+  and then either opens an email to blackrowan.studio@gmail.com, opens the
+  GitHub issue form, or just saves the file. Your Windows user name, PC name
+  and email addresses are blanked out of the file first.
+  With classic Outlook, the email opens with the report already attached.
+  With anything else (new Outlook, Gmail in a browser), the email opens with
+  the address, subject and message filled in, and a folder window shows the
+  report file to drag in. (Other apps can't attach files in new Outlook.)
+  FIXES: reporting a problem meant finding the log and working out what to
+  send and where.
+- CHANGED: Settings > "Log everything heard" is now "Detailed logging (for
+  bug reports)", with a note explaining what it's for. It also logs your
+  Windows version and settings at start-up.
+
+
 ## v1.0.0  (2026-12-09)
 
 First public release. Before this, Claude Wake was a Python script you ran

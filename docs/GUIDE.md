@@ -57,7 +57,7 @@ It installs for your Windows user only (in `%LOCALAPPDATA%\Programs\Claude Wake`
 | Sensitivity | 1 (strictest) to 10 (loosest), default 6. See below |
 | Wake sound | The short beep (default), any sound in `C:\Windows\Media`, your own WAV file, or none. **Play** previews it |
 | Check for updates automatically | Once a day. Nothing installs without your click |
-| Log everything heard | For troubleshooting: writes every phrase heard and how sure the recognizer was. Turn it off afterwards |
+| Detailed logging (for bug reports) | Writes extra detail to the log, including every phrase heard and how sure the recognizer was. Turn it on, make the problem happen again, then use **Report a problem…** in the tray menu. Turn it off afterwards |
 
 ## How recognition works
 
@@ -97,11 +97,21 @@ Claude Wake checks the [Releases page](https://github.com/blackrowan-studio/clau
 
 Uninstalling (Start menu → Claude Wake → Uninstall Claude Wake, or Windows Settings → Apps) removes all of these.
 
+## Reporting a problem
+
+Right-click the tray icon → **Report a problem…**. It makes one text file on your Desktop with Claude Wake's version, your Windows version, its settings, your microphones and its recent log. It never includes recordings of your voice, and your Windows user name, PC name and email addresses are blanked out.
+
+- **Email it** opens an email to blackrowan.studio@gmail.com with the subject and a short form filled in. With classic Outlook the report is already attached. With anything else (new Outlook, Gmail in a browser) a folder window opens with the report selected, so you drag it into the email.
+- **Open on GitHub** opens the issue form, with the report ready to drag in.
+- **Just save the file** puts it on your Desktop.
+
+For the most useful report, turn on **Detailed logging** in Settings first and make the problem happen again.
+
 ## Troubleshooting
 
 | Problem | What to do |
 |---|---|
-| Nothing happens when I say "Hey Claude" | Check the tray header says *listening*, not *paused*. Check Settings → Microphone. Turn on *Log everything heard* and look at the log: if your phrase shows up with low confidence, move Sensitivity right |
+| Nothing happens when I say "Hey Claude" | Check the tray header says *listening*, not *paused*. Check Settings → Microphone. Turn on *Detailed logging* and look at the log: if your phrase shows up with low confidence, move Sensitivity right |
 | It starts by itself | Move Sensitivity left, or untick wake phrases you don't use |
 | Claude opens but voice mode doesn't start | Open a chat in Claude, then tray → **Test**. If it still doesn't press the button, use **Calibrate voice button** |
 | "Hey switch" isn't in the menu | Claude Account Switcher isn't installed |

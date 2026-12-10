@@ -94,7 +94,7 @@ What changed in each version: **[CHANGELOG.md](CHANGELOG.md)** (also tray menu �
 
 - Listening and recognition happen on your PC. Claude Wake sends nothing you say anywhere.
 - It only goes online to download the speech model (once) and, if you leave it on, to check GitHub for updates once a day.
-- The log records commands it acted on, not everything it hears — unless you turn on *Log everything heard* in Settings for troubleshooting.
+- The log records commands it acted on, not everything it hears — unless you turn on *Detailed logging* in Settings for a bug report.
 - **Pause listening** closes the microphone completely.
 - Updates are installed only if they match the SHA-256 digest GitHub publishes, and every installer is built from this source by GitHub Actions.
 
@@ -137,9 +137,15 @@ Start menu → **Claude Wake** → **Uninstall Claude Wake** (or Windows Setting
 
 If you run it somewhere else, [tell us how it went](CONTRIBUTING.md).
 
-## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Problems?
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Problems? Report them in two clicks
 
-Tray → **View log** shows what Claude Wake heard and did. [Open an issue](https://github.com/blackrowan-studio/claude-wake/issues) and describe what happened, with the relevant part of the log.
+1. If you can, turn on **Detailed logging** first (tray → **Settings…** → **Detailed logging (for bug reports)** → **Save**) and make the problem happen again. It adds extra detail to the log; turn it off afterwards.
+2. Right-click the tray icon → **Report a problem…** and choose:
+   - **Email it**: opens an email to **blackrowan.studio@gmail.com** with the address, subject and a short form filled in. With classic Outlook the report is already attached. With anything else (new Outlook, Gmail in a browser) a folder window opens with the report selected, so you drag it into the email. Windows doesn't let other apps attach files in new Outlook.
+   - **Open on GitHub**: opens the issue form, with the report ready to drag in.
+   - **Just save the file**: puts it on your Desktop.
+
+**What's in the report:** one text file with Claude Wake's version, your Windows version, its status and settings, and its recent log. It never includes passwords or sign-ins, and your Windows user name, PC name and email addresses are blanked out. Open it and read it before you send it if you like.
 
 ## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Support
 
