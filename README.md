@@ -90,12 +90,22 @@ Right-click the microphone icon by the clock (look under the **^** arrow):
 Full guide, with how each feature works and why it's there: **[docs/GUIDE.md](docs/GUIDE.md)**.
 What changed in each version: **[CHANGELOG.md](CHANGELOG.md)** (also tray menu → *What's new*).
 
-## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Privacy
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Security and privacy
 
 - Listening and recognition happen on your PC. Claude Wake sends nothing you say anywhere.
 - It only goes online to download the speech model (once) and, if you leave it on, to check GitHub for updates once a day.
 - The log records commands it acted on, not everything it hears — unless you turn on *Log everything heard* in Settings for troubleshooting.
 - **Pause listening** closes the microphone completely.
+- Updates are installed only if they match the SHA-256 digest GitHub publishes, and every installer is built from this source by GitHub Actions.
+
+To report a security problem privately, see [SECURITY.md](SECURITY.md).
+
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> For IT and firms
+
+- **Per user, no admin rights.** Installs to `%LOCALAPPDATA%\Programs\Claude Wake`; deploy in the user's context.
+- **Silent install:** `ClaudeWake-Setup-<version>.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`
+- **Network:** `alphacephei.com` once for the speech model, and GitHub once a day for update checks, which you can turn off. No audio or usage data leaves the PC.
+- **Intune** settings, detection rule, silent uninstall and everything it touches: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 
 ## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Updates
 
