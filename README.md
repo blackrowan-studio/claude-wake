@@ -115,6 +115,28 @@ Claude Wake checks this repository's Releases page once a day and never installs
 
 Start menu → **Claude Wake** → **Uninstall Claude Wake** (or Windows Settings → Apps). It removes the app, its settings, its log and the speech model.
 
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> FAQ
+
+**Is it safe to use on a work PC?** It runs as your Windows user, needs no admin rights and collects nothing. Check with your IT team first; [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) lists everything it touches.
+
+**Does it send what I say anywhere?** No. Speech is recognized on your PC. Only when Claude's own voice mode starts does the Claude app take over.
+
+**Why does Windows warn when I install it?** The installer isn't code-signed. See [Windows will warn you twice](#windows-will-warn-you-twice--thats-normal).
+
+**What if a Claude update moves the voice button?** Use **Calibrate voice button…** in the tray menu to show Claude Wake where it is, and [report it](https://github.com/blackrowan-studio/claude-wake/issues/new/choose) so the next version handles it.
+
+**Is it made by Anthropic?** No. It's a free community tool by Blackrowan Studio.
+
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Tested with
+
+| | |
+|---|---|
+| Windows 11 | Tested, December 2026 |
+| Windows 10 | Should work; not tested yet |
+| Claude desktop app | The current Windows version as of December 2026 |
+
+If you run it somewhere else, [tell us how it went](CONTRIBUTING.md).
+
 ## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Problems?
 
 Tray → **View log** shows what Claude Wake heard and did. [Open an issue](https://github.com/blackrowan-studio/claude-wake/issues) and describe what happened, with the relevant part of the log.
