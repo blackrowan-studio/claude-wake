@@ -22,7 +22,7 @@
 
 > This is a free community tool. It is NOT made or supported by Anthropic.
 
-**Who it's for:** anyone who uses the Claude desktop app on Windows and wants it hands-free. At an architecture or engineering firm, that means asking Claude a question without leaving Revit, Bluebeam or a markup. It runs entirely on the PC, needs no admin rights, and IT can deploy it like any other per-user app.
+**Who it's for:** anyone who uses the Claude desktop app on Windows and wants it hands-free. At an architecture or engineering firm, that means asking Claude a question without leaving Revit, Bluebeam or a markup. It runs entirely on the PC and needs no admin rights.
 
 <p align="center"><img src="docs/images/celtic/divider.svg" alt="" width="420"></p>
 
@@ -146,6 +146,17 @@ If you run it somewhere else, [tell us how it went](CONTRIBUTING.md).
    - **Just save the file**: puts it on your Desktop.
 
 **What's in the report:** one text file with Claude Wake's version, your Windows version, its status and settings, and its recent log. It never includes passwords or sign-ins, and your Windows user name, PC name and email addresses are blanked out. Web addresses are cut to just the site name, since a full link can hold private pages or sign-in codes. Open it and read it before you send it if you like.
+
+## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> How it was built
+
+Claude Wake is real, shipped software built with AI, with a person in charge of every decision.
+
+- **Who did what.** Noel Mabry wrote the requirements and the build specs, made every design and release decision, and tested each build on a real Windows PC. Claude, Anthropic's AI assistant, wrote most of the code and documentation from those specs.
+- **Decisions that came from testing:**
+  - Speech is recognized on the PC with an offline engine, so no audio leaves it. That was chosen over cloud speech services for privacy.
+  - At first, listening for a short list of phrases forced everyday talk ("explain both of those") onto the nearest command, which once switched accounts by accident. Listening for any English fixed that but couldn't recognize the word "Claude". Testing settled on the phrase list plus an "anything else" catch-all, which stops the accidental triggers and still hears "Hey Claude".
+  - Bug reports blank out user names, emails and full web addresses, after a test report showed private links in a log.
+- **How each release ships.** Every change is built by GitHub Actions from this source, test-installed on Windows, and recorded in the [changelog](CHANGELOG.md) with what it fixes and why.
 
 ## <img src="docs/images/celtic/mark.svg" alt="" width="20" height="20"> Support
 
