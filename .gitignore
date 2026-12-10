@@ -1,0 +1,17 @@
+# Build output and anything that should never be uploaded
+build/
+dist/
+installer/Output/
+*.spec
+__pycache__/
+*.pyc
+*.exe
+*.zip
+*.log
+settings.json
+calibration.json
+vosk-model*/
+model/
+.env
+.venv/
+_to_delete/

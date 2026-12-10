@@ -1,0 +1,9 @@
+# Keep line endings consistent between Windows and other tools.
+* text=auto
+
+*.iss text eol=crlf
+
+# Binary files: never touch
+*.ico binary
+*.png binary
+*.exe binary
