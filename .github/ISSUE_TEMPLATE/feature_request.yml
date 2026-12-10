@@ -1,0 +1,16 @@
+name: Idea or request
+description: Suggest something new for Claude Wake
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Claude Wake to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help you?
+    validations:
+      required: false

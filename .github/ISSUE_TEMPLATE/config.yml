@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the guide first
+    url: https://github.com/blackrowan-studio/claude-wake#readme
+    about: Setup, the Windows safety warnings, settings and troubleshooting.
+  - name: Problems with Claude itself
+    url: https://support.claude.com
+    about: Claude Wake is not made by Anthropic. For problems with the Claude app or your Claude account, contact Claude support.

@@ -1,10 +1,26 @@
-# 🎙 Claude Wake
+<p align="center">
+  <img src="docs/images/banner.png" alt="Claude Wake: Say Hey Claude, start talking. A Blackrowan Studio project." width="100%">
+</p>
 
-**Say "Hey Claude." Start talking.**
-A free wake word for the Claude desktop app on Windows: it opens Claude and starts voice mode, hands-free.
+<h1 align="center">Claude Wake</h1>
 
-[![Sponsor](https://img.shields.io/badge/%E2%99%A5%20Sponsor-TheRealBlackrowan-ec6cb9?logo=githubsponsors&logoColor=white&style=for-the-badge)](https://github.com/sponsors/TheRealBlackrowan)
-[![License: MIT](https://img.shields.io/badge/License-MIT-c9a249?style=for-the-badge)](LICENSE)
+<p align="center"><b>A free wake word for the Claude desktop app on Windows: it opens Claude and starts voice mode, hands-free.</b></p>
+
+<p align="center">
+  <a href="https://github.com/blackrowan-studio/claude-wake/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/blackrowan-studio/claude-wake?style=for-the-badge&label=release&color=c42824"></a>
+  <a href="https://github.com/blackrowan-studio/claude-wake/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/blackrowan-studio/claude-wake/total?style=for-the-badge&color=3a3b42"></a>
+  <a href="https://github.com/blackrowan-studio/claude-wake/actions"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/blackrowan-studio/claude-wake/build.yml?branch=main&style=for-the-badge&label=build"></a>
+  <a href="#-download-and-install"><img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-c9a249?style=for-the-badge"></a>
+  <a href="https://github.com/sponsors/TheRealBlackrowan"><img alt="Sponsor" src="https://img.shields.io/badge/%E2%99%A5%20Sponsor-TheRealBlackrowan-ec6cb9?logo=githubsponsors&logoColor=white&style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/blackrowan-studio/claude-wake/releases/latest"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp;
+  <a href="docs/GUIDE.md">Guide</a> &nbsp;·&nbsp;
+  <a href="CHANGELOG.md">What's new</a> &nbsp;·&nbsp;
+  <a href="https://github.com/blackrowan-studio/claude-wake/issues/new/choose">Report a problem</a>
+</p>
 
 > This is a free community tool. It is NOT made or supported by Anthropic.
 
