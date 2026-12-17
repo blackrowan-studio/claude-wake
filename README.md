@@ -28,6 +28,10 @@
 
 Claude Wake sits by the clock and listens for a few short phrases. Speech is recognized **on your PC** with the open-source [Vosk](https://alphacephei.com/vosk/) engine, so nothing you say is sent anywhere by Claude Wake. Only when it starts Claude's own voice mode does Claude take over.
 
+<p align="center"><img src="docs/images/hey-claude.png" alt="The Claude app's message box in voice mode, showing Listening..." width="720"></p>
+
+<p align="center"><i>Say "Hey Claude" and the Claude app starts listening. No clicking, no typing.</i></p>
+
 | Say | What happens |
 |---|---|
 | **"Hey Claude"** (or "Hello Claude", "Hi Claude") | Brings Claude to the front — starting it if needed — and presses its voice mode button |
